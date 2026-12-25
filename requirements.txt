@@ -1,0 +1,3 @@
+# Core ETL, offline demo, formula verifier, and unit tests run on Python 3.10+ stdlib only.
+# Live Juguang browser export requires Playwright:
+playwright>=1.48.0

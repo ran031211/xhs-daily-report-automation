@@ -1,0 +1,228 @@
+{
+  "project": "DemoBrand-小红书投流日报自动化",
+  "juguang": {
+    "seller_id": "REPLACE_WITH_SELLER_ID",
+    "profile_dir": "browser_profile",
+    "end_col": "新增深度种草人群"
+  },
+  "date_start": "2026-12-14",
+  "date_end_default": "yesterday",
+  "source_files": {
+    "main": "投流日数据.csv",
+    "search": "搜索词源数据.csv",
+    "crowd": "人群定向源数据.csv"
+  },
+  "clean_rules": {
+    "drop_total_row": true,
+    "drop_zero_spend": true,
+    "position_filter": {
+      "main": null,
+      "search": [
+        "搜索推广"
+      ],
+      "crowd": null
+    },
+    "date_format": "{y}/{m}/{d}"
+  },
+  "formulas": {
+    "品线@main": "=IF(N{r}=\"\",\"\",IFERROR(LOOKUP(,-FIND({\"云感蒸汽眼罩\",\"焕亮眼霜\",\"舒缓洁面慕斯\"},N{r}),{\"云感蒸汽眼罩\",\"焕亮眼霜\",\"舒缓洁面慕斯\"}),\"\"))",
+    "投放TA@main": "=IF(N{r}=\"\",\"\",IFERROR(LOOKUP(,-FIND({\"眼罩品牌词\",\"眼罩品类词\",\"眼霜品牌词\",\"眼霜品类词\",\"洁面品牌词\",\"洁面品类词\",\"智能定向\",\"精致白领人群\",\"熬夜学生党\",\"敏感肌护理人群\",\"助眠场景人群\",\"眼周抗初老人群\"},N{r}),{\"眼罩品牌词\",\"眼罩品类词\",\"眼霜品牌词\",\"眼霜品类词\",\"洁面品牌词\",\"洁面品类词\",\"智能定向\",\"精致白领人群\",\"熬夜学生党\",\"敏感肌护理人群\",\"助眠场景人群\",\"眼周抗初老人群\"}),\"\"))",
+    "品线@search": "=IF(O{r}=\"\",\"\",IFERROR(LOOKUP(,-FIND({\"云感蒸汽眼罩\",\"焕亮眼霜\",\"舒缓洁面慕斯\"},O{r}),{\"云感蒸汽眼罩\",\"焕亮眼霜\",\"舒缓洁面慕斯\"}),\"\"))",
+    "投放TA@search": "=IF(O{r}=\"\",\"\",IFERROR(LOOKUP(,-FIND({\"眼罩品牌词\",\"眼罩品类词\",\"眼霜品牌词\",\"眼霜品类词\",\"洁面品牌词\",\"洁面品类词\"},O{r}),{\"眼罩品牌词\",\"眼罩品类词\",\"眼霜品牌词\",\"眼霜品类词\",\"洁面品牌词\",\"洁面品类词\"}),\"\"))",
+    "品线@crowd": "=IF(O{r}=\"\",\"\",IFERROR(LOOKUP(,-FIND({\"云感蒸汽眼罩\",\"焕亮眼霜\",\"舒缓洁面慕斯\"},O{r}),{\"云感蒸汽眼罩\",\"焕亮眼霜\",\"舒缓洁面慕斯\"}),\"\"))",
+    "投放TA@crowd": "=IF(O{r}=\"\",\"\",IFERROR(LOOKUP(,-FIND({\"智能定向\",\"精致白领人群\",\"熬夜学生党\",\"敏感肌护理人群\",\"助眠场景人群\",\"眼周抗初老人群\"},O{r}),{\"智能定向\",\"精致白领人群\",\"熬夜学生党\",\"敏感肌护理人群\",\"助眠场景人群\",\"眼周抗初老人群\"}),\"\"))"
+  },
+  "targets": {
+    "main": {
+      "label": "投流日数据",
+      "spreadsheet_token": "REPLACE_WITH_SPREADSHEET_TOKEN",
+      "sheet_id": "sheet_main_demo",
+      "sheet_name": "投流日数据-12月",
+      "columns": [
+        ["A", "@品线@品线@main"],
+        ["B", "时间"],
+        ["C", "营销诉求"],
+        ["D", "投放位置"],
+        ["E", "创意名称"],
+        ["F", "创意ID"],
+        ["G", "笔记ID"],
+        ["H", "@投放TA@投放TA@main"],
+        ["I", "@内容类型@内容类型@main"],
+        ["J", "@产品@产品@main"],
+        ["K", "笔记跳转链接"],
+        ["L", "单元名称"],
+        ["M", "单元ID"],
+        ["N", "计划名称"],
+        ["O", "计划ID"],
+        ["P", "创作者"],
+        ["Q", "消费"],
+        ["R", "展现量"],
+        ["S", "点击量"],
+        ["T", "互动量"],
+        ["U", "点赞"],
+        ["V", "收藏"],
+        ["W", "评论"],
+        ["X", "关注"],
+        ["Y", "分享"],
+        ["Z", "平均互动成本"],
+        ["AA", "视频播放量"],
+        ["AB", "视频5s播放量"],
+        ["AC", "搜索组件点击量"],
+        ["AD", "新增种草人群"],
+        ["AE", "新增深度种草人群"]
+      ],
+      "formula_cols": {
+        "A": "品线@main",
+        "H": "投放TA@main"
+      },
+      "spend_col": "Q",
+      "last_col": "AE",
+      "header_overrides": {
+        "A": "品线",
+        "H": "投放TA",
+        "I": "内容类型",
+        "J": "产品"
+      }
+    },
+    "search": {
+      "label": "搜索词源数据",
+      "spreadsheet_token": "REPLACE_WITH_SPREADSHEET_TOKEN",
+      "sheet_id": "sheet_search_demo",
+      "sheet_name": "搜索词源数据-12月",
+      "columns": [
+        ["A", "@品线@品线@search"],
+        ["B", "时间"],
+        ["C", "营销诉求"],
+        ["D", "投放位置"],
+        ["E", "关键词"],
+        ["F", "创意名称"],
+        ["G", "创意ID"],
+        ["H", "笔记ID"],
+        ["I", "@投放TA@投放TA@search"],
+        ["J", "@内容类型@内容类型@search"],
+        ["K", "@产品@产品@search"],
+        ["L", "笔记跳转链接"],
+        ["M", "单元名称"],
+        ["N", "单元ID"],
+        ["O", "计划名称"],
+        ["P", "计划ID"],
+        ["Q", "创作者"],
+        ["R", "消费"],
+        ["S", "展现量"],
+        ["T", "点击量"],
+        ["U", "互动量"],
+        ["V", "点赞"],
+        ["W", "收藏"],
+        ["X", "评论"],
+        ["Y", "关注"],
+        ["Z", "分享"],
+        ["AA", "平均互动成本"],
+        ["AB", "视频播放量"],
+        ["AC", "视频5s播放量"],
+        ["AD", "搜索组件点击量"],
+        ["AE", "新增种草人群"],
+        ["AF", "新增深度种草人群"]
+      ],
+      "formula_cols": {
+        "A": "品线@search",
+        "I": "投放TA@search"
+      },
+      "spend_col": "R",
+      "last_col": "AF",
+      "header_overrides": {
+        "A": "品线",
+        "I": "投放TA",
+        "J": "内容类型",
+        "K": "产品"
+      }
+    },
+    "crowd": {
+      "label": "人群定向源数据",
+      "spreadsheet_token": "REPLACE_WITH_SPREADSHEET_TOKEN",
+      "sheet_id": "sheet_crowd_demo",
+      "sheet_name": "人群定向源数据-12月",
+      "columns": [
+        ["A", "@品线@品线@crowd"],
+        ["B", "时间"],
+        ["C", "营销诉求"],
+        ["D", "投放位置"],
+        ["E", "精准定向"],
+        ["F", "创意名称"],
+        ["G", "创意ID"],
+        ["H", "笔记ID"],
+        ["I", "@投放TA@投放TA@crowd"],
+        ["J", "@内容类型@内容类型@crowd"],
+        ["K", "@产品@产品@crowd"],
+        ["L", "笔记跳转链接"],
+        ["M", "单元名称"],
+        ["N", "单元ID"],
+        ["O", "计划名称"],
+        ["P", "计划ID"],
+        ["Q", "创作者"],
+        ["R", "消费"],
+        ["S", "展现量"],
+        ["T", "点击量"],
+        ["U", "互动量"],
+        ["V", "点赞"],
+        ["W", "收藏"],
+        ["X", "评论"],
+        ["Y", "关注"],
+        ["Z", "分享"],
+        ["AA", "平均互动成本"],
+        ["AB", "视频播放量"],
+        ["AC", "视频5s播放量"],
+        ["AD", "搜索组件点击量"],
+        ["AE", "新增种草人群"],
+        ["AF", "新增深度种草人群"]
+      ],
+      "formula_cols": {
+        "A": "品线@crowd",
+        "I": "投放TA@crowd"
+      },
+      "spend_col": "R",
+      "last_col": "AF",
+      "header_overrides": {
+        "A": "品线",
+        "I": "投放TA",
+        "J": "内容类型",
+        "K": "产品"
+      }
+    }
+  },
+  "lookup_tables": {
+    "spreadsheet_token": "REPLACE_WITH_LOOKUP_BOOK_TOKEN",
+    "sheets": [
+      {"sheet_id": "exec_dec_demo", "name": "12月执行表"},
+      {"sheet_id": "exec_nov_demo", "name": "11月执行表"},
+      {"sheet_id": "exec_oct_demo", "name": "10月执行表"}
+    ],
+    "note_header": "发布内容ID",
+    "content_header": "内容类型",
+    "product_header": "合作产品",
+    "default_cols": {"note": 26, "content": 11, "product": 12},
+    "range": "A1:BA400"
+  },
+  "report": {
+    "brand_display": "DemoBrand",
+    "lines": [
+      {"raw": "云感蒸汽眼罩", "display": "云感眼罩", "budget": 120000, "today_plan": 4500},
+      {"raw": "焕亮眼霜", "display": "焕亮眼霜", "budget": 90000, "today_plan": 3200},
+      {"raw": "舒缓洁面慕斯", "display": "舒缓洁面", "budget": 60000, "today_plan": 2000}
+    ],
+    "exclude_lines": [],
+    "thresholds": {
+      "ta_good_min_spend": 15.0,
+      "ta_good_min_ctr": 8.0,
+      "ta_good_rel_ratio": 0.95,
+      "ta_weak_max_ctr": 7.0,
+      "creative_good_min_spend": 10.0,
+      "creative_good_rel_ratio": 1.05,
+      "creative_bad_rel_ratio": 0.70,
+      "cpe_good_max": 3.0,
+      "search_brand_good_ctr": 8.0,
+      "search_cat_good_ctr": 7.5,
+      "search_high_cpc": 0.60,
+      "search_small_test_spend": 5.0
+    }
+  }
+}
